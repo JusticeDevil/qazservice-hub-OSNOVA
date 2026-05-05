@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QazService Hub — Защита ДР</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #fff; color: #1a365d; overflow: hidden; }
+    .slide { display: none; position: absolute; inset: 0; flex-direction: column; padding: 0; }
+    .slide.active { display: flex; }
+    .header { background: #1e5a8e; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; }
+    .header-right { text-align: right; font-weight: 500; }
+    .content { flex: 1; padding: 32px 48px; overflow-y: auto; }
+    .title-slide .content { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .title-slide h1 { font-size: 28px; color: #1e5a8e; margin-bottom: 16px; max-width: 800px; }
+    .title-slide .sub { font-size: 18px; color: #2c5282; margin-bottom: 24px; }
+    .title-slide .author { font-size: 20px; color: #1e5a8e; margin: 16px 0; font-weight: 600; }
+    .title-slide .supervisor { font-size: 14px; color: #4a5568; align-self: flex-end; margin-top: 32px; }
+    .title-slide .place { font-size: 14px; color: #718096; margin-top: auto; padding-bottom: 24px; }
+    h2 { font-size: 22px; color: #1e5a8e; margin-bottom: 20px; }
+    ul { list-style: none; padding-left: 0; }
+    ul li { position: relative; padding-left: 20px; margin-bottom: 10px; font-size: 15px; line-height: 1.45; }
+    ul li::before { content: '•'; position: absolute; left: 0; color: #1e5a8e; font-weight: bold; }
+    .goal { font-size: 16px; line-height: 1.5; margin-bottom: 24px; }
+    .tasks { background: #1e5a8e; color: #fff; padding: 8px 16px; display: inline-block; margin-bottom: 16px; font-weight: 600; }
+    ol { counter-reset: task; padding-left: 24px; }
+    ol li { margin-bottom: 14px; font-size: 15px; line-height: 1.45; }
+    ol li { counter-increment: task; }
+    ol li::marker { content: counter(task) '. '; font-weight: bold; color: #1e5a8e; }
+    .block { margin-bottom: 24px; }
+    .block h3 { font-size: 18px; color: #1e5a8e; margin-bottom: 12px; }
+    .block p, .block ul { font-size: 15px; line-height: 1.5; }
+    .nav { position: fixed; bottom: 16px; right: 24px; display: flex; gap: 8px; z-index: 10; }
+    .nav button { background: #1e5a8e; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .nav button:hover { background: #2c5282; }
+    .page-num { position: fixed; bottom: 16px; right: 120px; font-size: 14px; color: #1e5a8e; z-index: 10; }
+  </style>
+</head>
+<body>
+  <!-- Слайд 1 — Титульный -->
+  <section class="slide title-slide active" data-n="1">
+    <div class="content">
+      <h1>Разработка веб-портала учёта заявок на техническое обслуживание оборудования (QazService Hub)</h1>
+      <p class="sub">Образовательная программа: [Укажи свою программу]</p>
+      <p class="author">Фамилия Имя Отчество</p>
+      <p class="supervisor">Руководитель дипломной работы:<br>[ФИО руководителя]</p>
+      <p class="place">Астана, 2026 г.</p>
+    </div>
+  </section>
+
+  <!-- Слайд 2 — Актуальность -->
+  <section class="slide" data-n="2">
+    <div class="header">
+      <div class="header-left"><div class="logo">СУ</div> Казахский агротехнический исследовательский университет им. С. Сейфуллина</div>
+      <div class="header-right">Институт Б и ЦТ</div>
+    </div>
+    <div class="content">
+      <h2>Актуальность темы дипломной работы</h2>
+      <ul>
+        <li>Рост парка оборудования на предприятиях требует централизованного учёта заявок на ремонт и обслуживание.</li>
+        <li>Разрозненные заявки (почта, звонки, бумажные журналы) приводят к потерям времени и срыву сроков.</li>
+        <li>Необходимость контроля со стороны руководства: кто разрешил работу, кто назначен исполнителем, когда работа выполнена.</li>
+        <li>Востребованность единого портала для сотрудников, техников, начальников и администраторов в одной системе.</li>
+        <li>Возможность приёма заявок с сайта без входа в систему (гостевые заявки) расширяет доступность сервиса.</li>
+        <li>Использование современных веб-технологий (React, Supabase) позволяет быстро развёртывать и масштабировать систему.</li>
+        <li>Интеграция ИИ-помощника для техников повышает качество диагностики и решений по заявкам.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Слайд 3 — Цель и задачи -->
+  <section class="slide" data-n="3">
+    <div class="header">
+      <div class="header-left"><div class="logo">СУ</div> Казахский агротехнический исследовательский университет им. С. Сейфуллина</div>
+      <div class="header-right">Институт Б и ЦТ</div>
+    </div>
+    <div class="content">
+      <h2>Цель дипломной работы —</h2>
+      <p class="goal">разработка веб-приложения для централизованного учёта заявок на техническое обслуживание оборудования с ролевой моделью и двухэтапным согласованием начальником.</p>
+      <div class="tasks">Задачи</div>
+      <ol>
+        <li>Провести анализ предметной области и сформулировать требования к системе (роли: сотрудник, техник, начальник, администратор; этапы заявки от создания до подтверждения приёма работы).</li>
+        <li>Спроектировать архитектуру ИС, базу данных и интерфейсы; реализовать фронтенд (React, TypeScript) и бэкенд (Supabase: БД, RLS, триггеры, RPC).</li>
+        <li>Реализовать бизнес-логику: нумерация заявок (MR-00001…), подтверждение начальником до начала работ, назначение техника, статусы (в работе, ожидает приёма, завершено), привязка оборудования к предприятиям и двухуровневый справочник оборудования.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Слайд 4 — Объект и предмет -->
+  <section class="slide" data-n="4">
+    <div class="header">
+      <div class="header-left"><div class="logo">СУ</div> Казахский агротехнический исследовательский университет им. С. Сейфуллина</div>
+      <div class="header-right">Институт Б и ЦТ</div>
+    </div>
+    <div class="content">
+      <h2>Объект исследования</h2>
+      <p style="margin-bottom: 24px;">Процессы учёта и обработки заявок на техническое обслуживание оборудования на предприятии.</p>
+      <h2>Предмет исследования</h2>
+      <p>Модели, методы и программные средства построения веб-портала для управления заявками с ролевым доступом и регламентированным согласованием.</p>
+    </div>
+  </section>
+
+  <!-- Слайд 5 — Предметная область и проблема -->
+  <section class="slide" data-n="5">
+    <div class="header">
+      <div class="header-left"><div class="logo">СУ</div> Казахский агротехнический исследовательский университет им. С. Сейфуллина</div>
+      <div class="header-right">Институт Б и ЦТ</div>
+    </div>
+    <div class="content">
+      <div class="block">
+        <h3>Описание предметной области</h3>
+        <ul>
+          <li>Сотрудники и гости сайта создают заявки на ремонт/обслуживание оборудования с указанием типа оборудования и приоритета.</li>
+          <li>Начальник подтверждает разрешение на выполнение работ; только после этого заявку можно назначить на техника.</li>
+          <li>Техник выполняет работу, указывает стоимость и переводит заявку в статус «ожидает приёма»; начальник подтверждает приём работы.</li>
+          <li>Администратор управляет персоналом, оборудованием и предприятиями; в системе ведётся учёт оборудования по предприятиям и категориям.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h3>Постановка проблемы</h3>
+        <ul>
+          <li>Отсутствие единого места для создания, назначения и контроля заявок приводит к задержкам и потере информации.</li>
+          <li>Требуется обеспечить прозрачность этапов: кто разрешил работу, кто назначен исполнителем, когда работа принята начальником.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Слайд 6 — Процесс проектирования ИС -->
+  <section class="slide" data-n="6">
+    <div class="header">
+      <div class="header-left"><div class="logo">СУ</div> Казахский агротехнический исследовательский университет им. С. Сейфуллина</div>
+      <div class="header-right">Институт Б и ЦТ</div>
+    </div>
+    <div class="content">
+      <h2>Описание процесса проектирования ИС</h2>
+      <ul>
+        <li><strong>Функции системы:</strong> создание заявок (в т.ч. с сайта без входа), просмотр заявок по ролям, назначение техника, двухэтапное согласование начальником, учёт оборудования и предприятий, отчёты.</li>
+        <li><strong>Моделирование бизнес-процессов:</strong> сценарии для ролей сотрудник, техник, начальник, администратор; переходы статусов заявки (pending → in_progress → pending_chief_approval → completed).</li>
+        <li><strong>Моделирование потоков данных:</strong> потоки от заявки к назначению, от техника к начальнику (приём работы), хранение профилей, ролей, оборудования и предприятий.</li>
+        <li><strong>Архитектура ИС:</strong> SPA (React) на фронтенде, Supabase (PostgreSQL, Auth, RLS, Edge Functions) на бэкенде; разделение по ролям через RLS-политики.</li>
+        <li><strong>Схема интерфейса и макеты форм:</strong> дашборд с меню по ролям, карточки заявок, формы создания заявки, выбор техника, кнопки «Разрешить выполнение» и «Подтвердить приём работы».</li>
+        <li><strong>Алгоритмы:</strong> автоназначение техника по загрузке (RPC), генерация номера заявки (MR-XXXXX) через последовательность и триггеры, проверка прав при обновлении статусов.</li>
+        <li><strong>Проектирование БД:</strong> сущности maintenance_requests, profiles, user_roles, equipment, enterprises; поля chief_approved_to_start_at/by, assigned_to, request_number, статусы; инфологическая модель и схема данных в миграциях Supabase.</li>
+        <li><strong>Описание тестовой задачи:</strong> регистрация пользователей разных ролей, создание заявки с сайта, согласование начальником, назначение техника (вручную и автоназначение), выполнение и подтверждение приёма работы, проверка отображения назначенного техника и номеров заявок.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="page-num"><span id="current">1</span> / 6</div>
+  <div class="nav">
+    <button type="button" id="prev">← Назад</button>
+    <button type="button" id="next">Вперёд →</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let current = 0;
+    function show(i) {
+      current = (i + total) % total;
+      slides.forEach((s, k) => s.classList.toggle('active', k === current));
+      document.getElementById('current').textContent = current + 1;
+    }
+    document.getElementById('prev').onclick = () => show(current - 1);
+    document.getElementById('next').onclick = () => show(current + 1);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(current + 1); }
+    });
+  </script>
+</body>
+</html>
